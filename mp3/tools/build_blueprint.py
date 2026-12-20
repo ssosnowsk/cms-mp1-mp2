@@ -12,9 +12,10 @@ OUT = os.path.join(ROOT, "woo.json")
 
 steps = [
     {"step": "login", "username": "admin"},
-    {"step": "setSiteLanguage", "language": "pl_PL"},
     {"step": "installPlugin", "pluginData": {"resource": "wordpress.org/plugins", "slug": "woocommerce"}, "options": {"activate": True}},
     {"step": "installPlugin", "pluginData": {"resource": "wordpress.org/plugins", "slug": "contact-form-7"}, "options": {"activate": True}},
+    # język PO instalacji wtyczek – wtedy Playground pobiera też tłumaczenia WooCommerce i CF7
+    {"step": "setSiteLanguage", "language": "pl_PL"},
     {"step": "setSiteOptions", "options": {
         "blogname": "Ruch i Zdrowie", "blogdescription": "Gabinet fizjoterapii i sklep",
         "woocommerce_default_country": "PL", "woocommerce_currency": "PLN",

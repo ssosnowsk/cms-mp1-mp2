@@ -38,7 +38,7 @@ MP3_Ruch-i-Zdrowie/
 
 ## 2. Jak uruchomić
 
-**Wariant A – Playground (L6 G1, zalecany do obejrzenia sklepu).** Otwórz https://playground.wordpress.net/, wybierz „Blueprint” i wklej zawartość `woo.json`. Możesz też wrzucić plik do repozytorium i otworzyć `https://playground.wordpress.net/?blueprint-url=<adres raw pliku woo.json>`. Po ok. minucie otwiera się `/sklep/`: strona gabinetu po polsku, 9 produktów, VAT, wysyłka, płatności, strony prawne, kupon `RUCH10`, konta `klient-a` / `klient-b` (hasło laboratoryjne `Lab-Klient-2026!`). Playground nie zapamiętuje sklepu, więc po zajęciach trzeba zrobić eksport ZIP (Export → Download as .zip).
+**Wariant A – Playground (L6 G1, zalecany do obejrzenia sklepu).** Otwórz link: https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/ssosnowsk/cms-mp1-mp2/main/mp3/woo.json (albo na https://playground.wordpress.net/ wybierz „Blueprint” i wklej zawartość `woo.json`). Po ok. minucie otwiera się `/sklep/`: strona gabinetu po polsku, 9 produktów, VAT, wysyłka, płatności, strony prawne, kupon `RUCH10`, konta `klient-a` / `klient-b` (hasło laboratoryjne `Lab-Klient-2026!`). Playground nie zapamiętuje sklepu, więc po zajęciach trzeba zrobić eksport ZIP (Export → Download as .zip).
 
 **Wariant B – Docker / Codespaces (L7, L8).** Polecenia są w nagłówku `docker-compose.yml`: `up -d`, `wp core install`, `zainstaluj-sklep.sh`, `zastosuj-hardening.sh`, `a2enmod headers`. Port 8080 w Codespaces musi zostać **Private**.
 
@@ -71,5 +71,5 @@ docker run --rm --network host wpscanteam/wpscan --url http://localhost:8080 \
 
 - **Narzędzie:** Claude (Anthropic), asystent czatowy z dostępem do terminala.
 - **Do czego:** szkielet skryptów (`seed-sklep.php`, `zastosuj-hardening.sh`, `sprawdz.sh`, `testy-owasp.sh`, mu-pluginy), wersje robocze stron prawnych i opisów produktów, ilustracje produktów (generowane kodem w `rysuj_produkty.py`), automatyzacja zrzutów ekranu (Playwright), wersja robocza raportu z audytu.
-- **Weryfikacja wyników AI:** wyliczenia VAT w koszyku (sprawdzone ręcznie, w notatce L6), koszt wysyłki netto/brutto, treść regulaminu i wyjątków od prawa odstąpienia, każde znalezisko skanera (np. alarm „High” o Apache uznany za fałszywie dodatni po sprawdzeniu wersji pakietu), politykę CSP (dwa przebiegi naruszeń), komunikaty limitu logowań.
+- **Weryfikacja wyników AI** (testami i przeliczeniami w trakcie pracy, wyniki w `dowody/`): wyliczenia VAT w koszyku (sprawdzone ręcznie, w notatce L6), koszt wysyłki netto/brutto, treść regulaminu i wyjątków od prawa odstąpienia, każde znalezisko skanera (np. alarm „High” o Apache uznany za fałszywie dodatni po sprawdzeniu wersji pakietu), politykę CSP (dwa przebiegi naruszeń), komunikaty limitu logowań.
 - **Oznaczenie na stronie:** stopka, polityka prywatności (pkt 6) i opis każdego produktu informują, że teksty i ilustracje powstały z udziałem AI i zostały sprawdzone (art. 50 AI Act).
