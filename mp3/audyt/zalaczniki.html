@@ -1,0 +1,342 @@
+<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><title>Załączniki do raportu audytu – MP3</title>
+<style>@page{size:A4;margin:14mm}body{font-family:"DejaVu Sans",sans-serif;font-size:10pt}h1{font-size:15pt;color:#083f55}h2{font-size:11.5pt;color:#0b5d7a;border-bottom:1px solid #0b5d7a;break-after:avoid}pre{font-family:"DejaVu Sans Mono",monospace;font-size:7.6pt;white-space:pre-wrap;word-break:break-all;background:#f3f8fa;padding:2mm;border:1px solid #d5e2e7}</style></head>
+<body><h1>Załączniki do raportu z audytu – sklep „Ruch i Zdrowie” (MP3)</h1><p>Szymon Sosnowski · 19.12.2026 · surowe wyniki narzędzi (pełne raporty ZAP w HTML: audyt/zalaczniki/)</p><h2>A1. ZAP baseline PRZED poprawkami (podsumowanie)</h2><pre>| Risk Level | Number of Alerts |
+| --- | --- |
+| High | 1 |
+| Medium | 7 |
+| Low | 8 |
+| Informational | 8 |
+
+| Name | Risk Level | Number of Instances |
+| --- | --- | --- |
+| Apache HTTP Server Version with Known Vulnerabilities | High | 1 |
+| Absence of Anti-CSRF Tokens | Medium | Systemic |
+| CSP: Failure to Define Directive with No Fallback | Medium | Systemic |
+| CSP: Wildcard Directive | Medium | Systemic |
+| CSP: script-src unsafe-inline | Medium | Systemic |
+| CSP: style-src unsafe-inline | Medium | Systemic |
+| Content Security Policy (CSP) Header Not Set | Medium | Systemic |
+| Missing Anti-clickjacking Header | Medium | Systemic |
+| Cookie No HttpOnly Flag | Low | Systemic |
+| Cookie Without Secure Flag | Low | Systemic |
+| Cookie without SameSite Attribute | Low | Systemic |
+| In Page Banner Information Leak | Low | 3 |
+| Server Leaks Version Information via &quot;Server&quot; HTTP Response Header Field | Low | Systemic |
+| Strict-Transport-Security Header Not Set | Low | Systemic |
+| Timestamp Disclosure - Unix | Low | Systemic |
+| X-Content-Type-Options Header Missing | Low | Systemic |
+| Authentication Request Identified | Informational | 2 |
+| Charset Mismatch | Informational | 1 |
+| Cookie Poisoning | Informational | 2 |
+| Information Disclosure - Suspicious Comments | Informational | 1 |
+| Modern Web Application | Informational | Systemic |
+| Re-examine Cache-control Directives | Informational | Systemic |
+| Session Management Response Identified | Informational | 19 |
+| User Controllable HTML Element Attribute (Potential XSS) | Informational | 38 |</pre><h2>A2. ZAP baseline PO poprawkach (podsumowanie)</h2><pre>| Risk Level | Number of Alerts |
+| --- | --- |
+| High | 0 |
+| Medium | 3 |
+| Low | 3 |
+| Informational | 8 |
+
+| Name | Risk Level | Number of Instances |
+| --- | --- | --- |
+| Absence of Anti-CSRF Tokens | Medium | Systemic |
+| CSP: script-src unsafe-inline | Medium | Systemic |
+| CSP: style-src unsafe-inline | Medium | Systemic |
+| Cookie No HttpOnly Flag | Low | Systemic |
+| Cookie without SameSite Attribute | Low | 2 |
+| Timestamp Disclosure - Unix | Low | Systemic |
+| Authentication Request Identified | Informational | 2 |
+| Charset Mismatch | Informational | 1 |
+| Cookie Poisoning | Informational | 2 |
+| Information Disclosure - Suspicious Comments | Informational | 1 |
+| Modern Web Application | Informational | Systemic |
+| Re-examine Cache-control Directives | Informational | Systemic |
+| Session Management Response Identified | Informational | 13 |
+| User Controllable HTML Element Attribute (Potential XSS) | Informational | 39 |</pre><h2>A3a. Sprawdzenie hardeningu PRZED (sprawdz.sh)</h2><pre># Sprawdzenie: https://localhost  (2026-12-19 10:06)
+
+## 1. Dostęp do plików wrażliwych (oczekiwane po hardeningu: 403/404)
+/wp-config.php               HTTP 200
+/xmlrpc.php                  HTTP 405
+/readme.html                 HTTP 200
+/license.txt                 HTTP 200
+/wp-content/debug.log        HTTP 404
+/wp-content/uploads/         HTTP 200
+/wp-includes/                HTTP 200
+/.htaccess                   HTTP 403
+/wp-config.php.bak           HTTP 404
+POST /xmlrpc.php             HTTP 200
+
+## 2. Wykonanie PHP w uploads (plik testowy wypisuje &#x27;PHP-DZIALA&#x27;)
+GET /wp-content/uploads/test-lab.php -&gt; HTTP 200, treść: &quot;PHP-DZIALA&quot;
+
+## 3. Ujawnianie wersji i użytkowników
+meta generator na stronie głównej: &lt;meta name=&quot;generator&quot; content=&quot;WordPress 7.2&quot; /&gt; &lt;meta name=&quot;generator&quot; content=&quot;WooCommerce 11.4.1&quot; /&gt; 
+generator w RSS: &lt;generator&gt;https://wordpress.org/?v=7.2
+ver= w adresach skryptów (przykład): wp-includes/blocks/navigation/style.min.css?ver=7.2
+REST /wp-json/wp/v2/users (bez logowania): HTTP 200, loginy: &quot;slug&quot;:&quot;rz-admin&quot; 
+?author=1 przekierowuje na: https://localhost/author/rz-admin/
+oEmbed ujawnia autora: &quot;author_name&quot;:&quot;Ruch i Zdrowie&quot;
+
+## 4. Komunikat błędu logowania
+login=rz-admin -&gt; Error: The password you entered for the username rz-admin is incorrect. Lost your password?
+login=nie-ma-takiego -&gt; Error: The username nie-ma-takiego is not registered on this site. If you are unsure of your username, try your email address instead.
+
+## 5. Konfiguracja (wp-config.php, WP-CLI)
+DISALLOW_FILE_EDIT     (brak)
+DISALLOW_FILE_MODS     (brak)
+WP_AUTO_UPDATE_CORE    (brak)
+FORCE_SSL_ADMIN        (brak)
+WP_DEBUG               
+WP_DEBUG_DISPLAY       (brak)
+prefiks tabel: wp_
+plugin-editor.php (admin): HTTP edytor DOSTĘPNY
+
+## 6. Uprawnienia plików
+644 www-data:www-data /var/www/sklep/wp-config.php
+644 www-data:www-data /var/www/sklep/.htaccess
+755 www-data:www-data /var/www/sklep/wp-content/uploads
+katalogi inne niż 755: 0
+pliki inne niż 644 (bez wp-config.php): 0
+
+## 7. Komponenty i automatyczne aktualizacje
+WordPress 7.2
+name	status	version	auto_update
+contact-form-7	active	6.2.6	off
+hello	inactive	1.7.2	off
+two-factor	inactive	0.17.0	off
+woocommerce	active	11.4.1	off
+mf-sklep	must-use	1.0.0	off
+name	status	version	auto_update
+ipsum	inactive	1.0	off
+mojafirma	active	1.2.0	off
+twentyeleven	inactive	5.3	off
+twentyfifteen	inactive	4.4	off
+twentyfourteen	inactive	4.7	off
+twentynineteen	inactive	3.5	off
+twentyseventeen	inactive	4.3	off
+twentysixteen	inactive	4.0	off
+twentyten	inactive	4.8	off
+twentythirteen	inactive	4.8	off
+twentytwelve	inactive	5.0	off
+twentytwenty	inactive	3.4	off
+twentytwentyfive	inactive	1.6	off
+twentytwentyfour	inactive	1.7	off
+twentytwentyone	inactive	3.0	off
+twentytwentythree	inactive	1.8	off
+twentytwentytwo	inactive	2.3	off
+Użytkownicy i role:
+user_login	roles
+klient-a	customer
+klient-b	customer
+rz-admin	administrator
+
+## 8. Nagłówki HTTP strony głównej
+HTTP/1.1 200 OK
+Server: Apache/2.4.58 (Ubuntu)
+Link: &lt;https://localhost/wp-json/&gt;; rel=&quot;https://api.w.org/&quot;
+Link: &lt;https://localhost/wp-json/wp/v2/pages/12&gt;; rel=&quot;alternate&quot;; title=&quot;JSON&quot;; type=&quot;application/json&quot;
+Link: &lt;https://localhost/&gt;; rel=shortlink</pre><h2>A3b. Sprawdzenie hardeningu PO</h2><pre># Sprawdzenie: https://localhost  (2026-12-19 10:36)
+
+## 1. Dostęp do plików wrażliwych (oczekiwane po hardeningu: 403/404)
+/wp-config.php               HTTP 403
+/xmlrpc.php                  HTTP 403
+/readme.html                 HTTP 403
+/license.txt                 HTTP 403
+/wp-content/debug.log        HTTP 403
+/wp-content/uploads/         HTTP 403
+/wp-includes/                HTTP 403
+/.htaccess                   HTTP 403
+/wp-config.php.bak           HTTP 403
+POST /xmlrpc.php             HTTP 403
+
+## 2. Wykonanie PHP w uploads (plik testowy wypisuje &#x27;PHP-DZIALA&#x27;)
+GET /wp-content/uploads/test-lab.php -&gt; HTTP 403, treść: &quot;&lt;!DOCTYPE HTML PUBLIC &quot;-//IETF//DTD HTML&quot;
+
+## 3. Ujawnianie wersji i użytkowników
+meta generator na stronie głównej: 
+generator w RSS: 
+ver= w adresach skryptów (przykład): wp-includes/blocks/navigation/style.min.css?ver=7.2
+REST /wp-json/wp/v2/users (bez logowania): HTTP 404, loginy: 
+?author=1 przekierowuje na: https://localhost/
+oEmbed ujawnia autora: &quot;author_name&quot;:&quot;Ruch i Zdrowie&quot;
+
+## 4. Komunikat błędu logowania
+login=rz-admin -&gt; Nieprawidłowe dane logowania.
+login=nie-ma-takiego -&gt; Nieprawidłowe dane logowania.
+
+## 5. Konfiguracja (wp-config.php, WP-CLI)
+DISALLOW_FILE_EDIT     1
+DISALLOW_FILE_MODS     (brak)
+WP_AUTO_UPDATE_CORE    minor
+FORCE_SSL_ADMIN        1
+WP_DEBUG               
+WP_DEBUG_DISPLAY       
+prefiks tabel: wp_
+plugin-editor.php (admin): HTTP edytor WYŁĄCZONY
+
+## 6. Uprawnienia plików
+640 www-data:www-data /var/www/sklep/wp-config.php
+644 www-data:www-data /var/www/sklep/.htaccess
+755 www-data:www-data /var/www/sklep/wp-content/uploads
+katalogi inne niż 755: 0
+pliki inne niż 644 (bez wp-config.php): 0
+
+## 7. Komponenty i automatyczne aktualizacje
+WordPress 7.2
+name	status	version	auto_update
+contact-form-7	active	6.2.6	on
+two-factor	active	0.17.0	on
+woocommerce	active	11.4.1	on
+mf-hardening	must-use	1.2.0	off
+mf-sklep	must-use	1.0.0	off
+name	status	version	auto_update
+mojafirma	active	1.2.0	off
+twentytwentyfive	inactive	1.6	on
+Użytkownicy i role:
+user_login	roles
+kierownik-sklepu	shop_manager
+klient-a	customer
+klient-b	customer
+redaktor	editor
+rz-admin	administrator
+zaproxy	customer
+
+## 8. Nagłówki HTTP strony głównej
+HTTP/1.1 200 OK
+Server: Apache
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+X-Content-Type-Options: nosniff
+Referrer-Policy: strict-origin-when-cross-origin
+X-Frame-Options: SAMEORIGIN
+Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+Content-Security-Policy: default-src &#x27;self&#x27;; script-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; img-src &#x27;self&#x27; data: blob:; font-src &#x27;self&#x27; data:; connect-src &#x27;self&#x27;; worker-src &#x27;self&#x27; blob:; frame-src &#x27;self&#x27;; frame-ancestors &#x27;self&#x27;; form-action &#x27;self&#x27;; base-uri &#x27;self&#x27;; object-src &#x27;none&#x27;; upgrade-insecure-requests
+Link: &lt;https://localhost/wp-json/&gt;; rel=&quot;https://api.w.org/&quot;
+Link: &lt;https://localhost/wp-json/wp/v2/pages/12&gt;; rel=&quot;alternate&quot;; title=&quot;JSON&quot;; type=&quot;application/json&quot;
+Link: &lt;https://localhost/&gt;; rel=shortlink</pre><h2>A4a. Nagłówki HTTP PRZED</h2><pre># curl -skI https://localhost/  (PRZED – po L7, bez mod_headers) 2026-12-19 10:16
+HTTP/1.1 200 OK
+Date: Sat, 19 Dec 2026 09:16:04 GMT
+Server: Apache/2.4.58 (Ubuntu)
+Link: &lt;https://localhost/wp-json/&gt;; rel=&quot;https://api.w.org/&quot;
+Link: &lt;https://localhost/wp-json/wp/v2/pages/12&gt;; rel=&quot;alternate&quot;; title=&quot;JSON&quot;; type=&quot;application/json&quot;
+Link: &lt;https://localhost/&gt;; rel=shortlink
+Content-Type: text/html; charset=UTF-8
+
+# curl -sI http://localhost/ (HTTP)
+HTTP/1.1 301 Moved Permanently
+Date: Sat, 19 Dec 2026 09:16:04 GMT
+Server: Apache/2.4.58 (Ubuntu)
+Location: https://localhost/
+Content-Type: text/html; charset=iso-8859-1</pre><h2>A4b. Nagłówki HTTP PO (CSP egzekwowana)</h2><pre># curl -skI https://localhost/  (PO – CSP egzekwowana) 2026-12-19 10:36
+HTTP/1.1 200 OK
+Date: Sat, 19 Dec 2026 09:36:12 GMT
+Server: Apache
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+X-Content-Type-Options: nosniff
+Referrer-Policy: strict-origin-when-cross-origin
+X-Frame-Options: SAMEORIGIN
+Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+Cross-Origin-Opener-Policy: same-origin
+Content-Security-Policy: default-src &#x27;self&#x27;; script-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; img-src &#x27;self&#x27; data: blob:; font-src &#x27;self&#x27; data:; connect-src &#x27;self&#x27;; worker-src &#x27;self&#x27; blob:; frame-src &#x27;self&#x27;; frame-ancestors &#x27;self&#x27;; form-action &#x27;self&#x27;; base-uri &#x27;self&#x27;; object-src &#x27;none&#x27;; upgrade-insecure-requests
+Link: &lt;https://localhost/wp-json/&gt;; rel=&quot;https://api.w.org/&quot;
+Link: &lt;https://localhost/wp-json/wp/v2/pages/12&gt;; rel=&quot;alternate&quot;; title=&quot;JSON&quot;; type=&quot;application/json&quot;
+Link: &lt;https://localhost/&gt;; rel=shortlink
+Content-Type: text/html; charset=UTF-8
+
+# curl -skI https://localhost/wp-admin/ (polityka panelu)
+Content-Security-Policy: default-src &#x27;self&#x27;; script-src &#x27;self&#x27; &#x27;unsafe-inline&#x27; &#x27;unsafe-eval&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; img-src &#x27;self&#x27; data: blob:; font-src &#x27;self&#x27; data:; connect-src &#x27;self&#x27;; worker-src &#x27;self&#x27; blob:; frame-src &#x27;self&#x27; blob:; frame-ancestors &#x27;self&#x27;; form-action &#x27;self&#x27;; base-uri &#x27;self&#x27;; object-src &#x27;none&#x27;; upgrade-insecure-requests
+# curl -sI http://localhost/ (HTTP -&gt; HTTPS)
+HTTP/1.1 301 Moved Permanently
+Date: Sat, 19 Dec 2026 09:36:13 GMT
+Server: Apache
+Strict-Transport-Security: max-age=31536000; includeSubDomains</pre><h2>A4c. Naruszenia CSP: Report-Only → egzekwowanie</h2><pre>Odwiedzone strony: / , /sklep/, produkt, /kontakt/, /koszyk/, /zamowienie/ (gość i klient), /moje-konto/
+Naruszenia CSP: 1
+- [/] Creating a worker from &#x27;blob:URL&#x27; violates the following Content Security Policy directive: &quot;script-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;&quot;. Note that &#x27;worker-src&#x27; was not explicitly set, so &#x27;script-src&#x27; is used as a fallback. The policy is r
+
+Odwiedzone strony: / , /sklep/, produkt, /kontakt/, /koszyk/, /zamowienie/ (gość i klient), /moje-konto/
+Naruszenia CSP: 0
+Panel: naruszenia CSP: 0</pre><h2>A5. Testy OWASP Top 10 i macierz ról</h2><pre># Testy OWASP Top 10 (2025) – https://localhost – 2026-12-19 10:36
+
+## A01 Broken Access Control (L8 B1) – klient B próbuje dostać się do danych klienta A
+Klient A: /moje-konto/view-order/64/ -&gt; HTTP 200, Order #64
+Klient B: /moje-konto/view-order/64/ -&gt; Invalid order. 
+Klient B: potwierdzenie zamówienia A z kluczem (order-received/64/?key=...) -&gt; e-mail klienta A w treści: 0 razy, adres &quot;ul. Testowa&quot;: 0 razy
+Gość: order-received/64/ BEZ klucza -&gt; 0 wystąpień e-maila klienta A
+Klient B: /wp-admin/ -&gt; HTTP 302, przekierowanie: https://localhost/moje-konto/
+Klient B: /wp-admin/edit.php?post_type=shop_order -&gt; HTTP 403
+Bez klucza: /wp-json/wc/v3/orders -&gt; HTTP 401 &quot;code&quot;:&quot;woocommerce_rest_cannot_view&quot;
+Bez klucza: /wp-json/wc/v3/customers -&gt; HTTP 401
+Bez logowania: /wp-json/wp/v2/users -&gt; HTTP 404
+Klient B (zalogowany, nonce REST z jego sesji): /wp-json/wp/v2/users?context=edit -&gt; HTTP 404
+Macierz uprawnień (wybrane capabilities):
+rola \ uprawnienie manage_options     install_plugins    edit_users         manage_woocommerce edit_shop_orders   edit_products      edit_others_posts  publish_posts      read              
+rz-admin (administrator) TAK                TAK                TAK                TAK                TAK                TAK                TAK                TAK                TAK               
+kierownik-sklepu (shop_manager) -                  -                  TAK                TAK                TAK                TAK                TAK                TAK                TAK               
+redaktor (editor)  -                  -                  -                  -                  -                  -                  TAK                TAK                TAK               
+klient-a (customer) -                  -                  -                  -                  -                  -                  -                  -                  TAK               
+
+## A05 Injection – XSS i SQL injection
+Wyszukiwarka ?s=&lt;script&gt;alert(1)&lt;/script&gt; -&gt; surowy &lt;script&gt; w odpowiedzi: 0, zakodowany &amp;lt;script&amp;gt;: 4
+Wyszukiwarka produktów ?s=...&amp;post_type=product -&gt; surowy &lt;script&gt;: 0
+SQLi ?s=&#x27; OR 1=1-- -&gt; HTTP 200, błąd bazy w treści: 0
+SQLi orderby=price&#x27; (sklep) -&gt; HTTP 200, błąd bazy: 0
+Recenzja klienta A z &lt;script&gt; i onerror: zapisana treść = &quot;Test XSS  koniec&quot; (status: czeka na moderację)
+
+## A02 Security Misconfiguration – szybki przegląd
+WP_DEBUG=, WP_DEBUG_DISPLAY=, listowanie /wp-content/uploads/: HTTP 403, domyślne konto &quot;admin&quot;: brak
+Recenzje wymagają moderacji (comment_moderation): 0, rejestracja kont na /moje-konto/: yes
+
+## A03 Software Supply Chain / podatne komponenty
+WordPress version: 7.2
+name,version,update,auto_update
+contact-form-7,6.2.6,none,on
+two-factor,0.17.0,none,on
+woocommerce,11.4.1,none,on
+mf-hardening,1.2.0,,off
+mf-sklep,1.0.0,,off</pre><h2>A6. Limit logowań, kopia 3-2-1 i test odtworzenia</h2><pre># Test limitu logowań (wp-login.php, konto klient-a, liczniki wyzerowane) 2026-12-19 10:08
+próba 1 (złe hasło): HTTP 200 -&gt; Nieprawidłowe dane logowania.
+próba 2 (złe hasło): HTTP 200 -&gt; Nieprawidłowe dane logowania.
+próba 3 (złe hasło): HTTP 200 -&gt; Nieprawidłowe dane logowania.
+próba 4 (złe hasło): HTTP 200 -&gt; Nieprawidłowe dane logowania.
+próba 5 (złe hasło): HTTP 200 -&gt; Zbyt wiele nieudanych prób logowania. Spróbuj ponownie za 20 minut.
+próba 6 (POPRAWNE hasło): HTTP 200 -&gt; Zbyt wiele nieudanych prób logowania. Spróbuj ponownie za 20 minut.
+log serwera:
+[mf-hardening] blokada logowania dla IP 127.0.0.1 po 5 nieudanych pr\xc3\xb3bach
+
+# L7 B1 – kopia i test odtworzenia (2026-12-19 10:10)
+## Kopia nr 1
+-rw-r--r-- 1 root root 61K Dec 19 10:10 backup/db-20261219-1010.sql.gz
+-rw-r--r-- 1 root root 24M Dec 19 10:10 backup/pliki-20261219-1010.tar.gz
+-rw-r--r-- 1 root root 183 Dec 19 10:10 backup/sumy-20261219-1010.sha256
+zamówienia w kopii: 3
+## Kopia nr 2 (inny nośnik – w labie osobny dysk/katalog, u autora: dysk zewnętrzny)
+db-20261219-1010.sql.gz: OK
+pliki-20261219-1010.tar.gz: OK
+## Kopia nr 3 (offsite, zaszyfrowana AES-256)
+gpg: directory &#x27;/root/.gnupg&#x27; created
+gpg: keybox &#x27;/root/.gnupg/pubring.kbx&#x27; created
+24M backup-offsite/kopia3-offsite.tar.gpg
+(plik gotowy do wysłania do prywatnego magazynu w chmurze; hasło w menedżerze haseł)
+
+## Zmiana PO kopii (do pomiaru RPO): nowe zamówienie klienta B
+utworzono zamówienie #68 o 10:10:52
+zamówienia w sklepie teraz: 4
+
+## Odtworzenie na czystej instancji https://localhost:8443
+sumy kontrolne OK
+Odtworzenie zakończone w 2.7 s (bez czasu pobrania kopii)
+zamówienia w odtworzonym sklepie: 3
+strona główna: HTTP 200, sklep: HTTP 200, produkty: 9</pre><h2>A7. Lighthouse i test klawiatury (L6 B3)</h2><pre># Lighthouse 13 (Chrome headless) – dostępność i dobre praktyki, 2026-12-19
+/                                         dostępność 100, dobre praktyki 100
+/sklep/                                   dostępność 100, dobre praktyki 100
+/produkt/stabilizator-stawu-kolanowego/   PRZED: dostępność 97 (color-contrast: nieaktywny przycisk &quot;Dodaj do koszyka&quot; 2,39:1), dobre praktyki 100
+                                          PO poprawce CSS w theme.json: dostępność 100, dobre praktyki 100
+/zamowienie/                              dostępność 100, dobre praktyki 100 (uwaga: brak map źródeł JS WooCommerce – informacyjne)
+
+2. &lt;div&gt; &quot;Add coupons&quot; fokus widoczny: TAK (solid 3px rgb(26, 26, 26))
+ 6. &lt;input checkbox&gt; &quot;Create an account with Ruch i Zdrowie&quot; fokus widoczny: TAK (solid 3px rgb(26, 26, 26))
+11. &lt;span&gt; &quot;+ Add apartment, suite, etc.&quot; fokus widoczny: TAK (solid 3px rgb(26, 26, 26))
+15. &lt;input checkbox&gt; &quot;Use same address for billing&quot; fokus widoczny: TAK (solid 3px rgb(26, 26, 26))
+16. &lt;input radio&gt; &quot;Kurier 15,99 zł&quot; fokus widoczny: TAK (solid 3px rgb(26, 26, 26))
+17. &lt;input radio&gt; &quot;Przelew tradycyjny&quot; fokus widoczny: TAK (solid 3px rgb(26, 26, 26))</pre></body></html>

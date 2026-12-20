@@ -123,3 +123,9 @@ Nie sprawdzono: czytnik ekranu.
 - **Testy automatyczne uruchomione przez AI na moje polecenie:** audyty axe-core, pomiar fokusu przy przechodzeniu klawiaturą, test szerokości ekranu, zapis zmian z edytora witryny i eksport przez Create Block Theme oraz zrzuty ekranu. Na podstawie tych testów i moich sprawdzeń wprowadziliśmy poprawki opisane w sekcjach 2 i 3.
 - **Co poprawiłem ręcznie:** plików nie edytowałem samodzielnie. Poprawki wynikające z moich testów i z testów automatycznych wprowadzało AI na moje polecenia, a ja sprawdzałem efekt na stronie i w repozytorium oraz zatwierdzałem zmiany.
 - Treści i grafika z AI są oznaczone na stronie. Rozumiem rozwiązania zastosowane w motywach i potrafię je wyjaśnić oraz zmodyfikować.
+
+---
+
+## MP3 – sklep WooCommerce i audyt bezpieczeństwa
+
+MP3 (moduły L6–L8) jest w katalogu [`mp3/`](mp3/): sklep na WooCommerce z motywem `mojafirma` w wersji 1.2.0, hardening i raport z audytu (`mp3/audyt/RAPORT-AUDYTU.pdf`). Opis i mapa oddania: [`mp3/README.md`](mp3/README.md).

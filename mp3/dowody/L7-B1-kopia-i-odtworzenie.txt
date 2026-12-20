@@ -1,0 +1,24 @@
+# L7 B1 – kopia i test odtworzenia (2026-12-19 10:10)
+## Kopia nr 1
+-rw-r--r-- 1 root root 61K Dec 19 10:10 backup/db-20261219-1010.sql.gz
+-rw-r--r-- 1 root root 24M Dec 19 10:10 backup/pliki-20261219-1010.tar.gz
+-rw-r--r-- 1 root root 183 Dec 19 10:10 backup/sumy-20261219-1010.sha256
+zamówienia w kopii: 3
+## Kopia nr 2 (inny nośnik – w labie osobny dysk/katalog, u autora: dysk zewnętrzny)
+db-20261219-1010.sql.gz: OK
+pliki-20261219-1010.tar.gz: OK
+## Kopia nr 3 (offsite, zaszyfrowana AES-256)
+gpg: directory '/root/.gnupg' created
+gpg: keybox '/root/.gnupg/pubring.kbx' created
+24M backup-offsite/kopia3-offsite.tar.gpg
+(plik gotowy do wysłania do prywatnego magazynu w chmurze; hasło w menedżerze haseł)
+
+## Zmiana PO kopii (do pomiaru RPO): nowe zamówienie klienta B
+utworzono zamówienie #68 o 10:10:52
+zamówienia w sklepie teraz: 4
+
+## Odtworzenie na czystej instancji https://localhost:8443
+sumy kontrolne OK
+Odtworzenie zakończone w 2.7 s (bez czasu pobrania kopii)
+zamówienia w odtworzonym sklepie: 3
+strona główna: HTTP 200, sklep: HTTP 200, produkty: 9

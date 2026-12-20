@@ -1,0 +1,9 @@
+# Test limitu logowań (wp-login.php, konto klient-a, liczniki wyzerowane) 2026-12-19 10:08
+próba 1 (złe hasło): HTTP 200 -> Nieprawidłowe dane logowania.
+próba 2 (złe hasło): HTTP 200 -> Nieprawidłowe dane logowania.
+próba 3 (złe hasło): HTTP 200 -> Nieprawidłowe dane logowania.
+próba 4 (złe hasło): HTTP 200 -> Nieprawidłowe dane logowania.
+próba 5 (złe hasło): HTTP 200 -> Zbyt wiele nieudanych prób logowania. Spróbuj ponownie za 20 minut.
+próba 6 (POPRAWNE hasło): HTTP 200 -> Zbyt wiele nieudanych prób logowania. Spróbuj ponownie za 20 minut.
+log serwera:
+[mf-hardening] blokada logowania dla IP 127.0.0.1 po 5 nieudanych pr\xc3\xb3bach

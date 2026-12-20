@@ -1,0 +1,12 @@
+<label> Imię i nazwisko (wymagane)
+    [text* your-name autocomplete:name] </label>
+
+<label> E-mail (wymagany)
+    [email* your-email autocomplete:email] </label>
+
+<label> Wiadomość (wymagana)
+    [textarea* your-message] </label>
+
+[acceptance zgoda-rodo] Zapoznałem/-am się z <a href="/polityka-prywatnosci/">polityką prywatności</a> (wymagane). [/acceptance]
+
+[submit "Wyślij wiadomość"]

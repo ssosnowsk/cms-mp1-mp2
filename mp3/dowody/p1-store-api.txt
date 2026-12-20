@@ -1,0 +1,3 @@
+{'name': 'Stabilizator stawu kolanowego', 'price': '11900', 'currency': 'PLN', 'minor': 2, 'in_stock': True, 'variations': 3, 'img_alt': ['Granatowy stabilizator kolana z otworem na rzepkę i dwoma paskami'], 'sku': 'RZ-STAB-KOLANO'}
+{'name': 'Taśma oporowa (zestaw do ćwiczeń)', 'price': '2900', 'currency': 'PLN', 'minor': 2, 'in_stock': True, 'variations': 3, 'img_alt': ['Pomarańczowa elastyczna taśma oporowa zwinięta w pętlę'], 'sku': 'RZ-TASMA'}
+{'name': 'Po operacji kolana. Poradnik pacjenta (książka)', 'price': '4490', 'currency': 'PLN', 'minor': 2, 'in_stock': True, 'variations': 0, 'img_alt': ['Okładka książki „Po operacji kolana. Poradnik pacjenta”'], 'sku': 'RZ-KS-KOLANO'}

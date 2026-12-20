@@ -1,0 +1,51 @@
+# --- MP3 L7 G4 + L8 G2: hardening głównego .htaccess (dopisane POZA blokiem # BEGIN WordPress) ---
+
+# Wymuszenie HTTPS (L8 G2) – całe połączenie szyfrowane
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} !=on
+  # za proxy z TLS (Codespaces, App Service) HTTPS jest już po stronie proxy – bez tego warunku byłaby pętla
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+# Ochrona wp-config.php
+<Files wp-config.php>
+  Require all denied
+</Files>
+
+# Blokada XML-RPC – sklep nie używa aplikacji mobilnej ani Jetpacka
+<Files xmlrpc.php>
+  Require all denied
+</Files>
+
+# Pliki zdradzające wersję i pliki konfiguracyjne/kopie
+<FilesMatch "^(readme\.html|license\.txt|wp-config-sample\.php|\.user\.ini|php\.ini)$">
+  Require all denied
+</FilesMatch>
+<FilesMatch "\.(bak|old|orig|sql|log|swp|dist)$|~$">
+  Require all denied
+</FilesMatch>
+
+# Brak listowania zawartości katalogów
+Options -Indexes
+
+# Nagłówki bezpieczeństwa (L8 G2/B2) – wymaga: a2enmod headers
+<IfModule mod_headers.c>
+  # HSTS – włączone, bo cała witryna działa po HTTPS (rok; bez preload w środowisku testowym)
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+  # CSP – egzekwowana (L8 B2)
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; frame-src 'self'; frame-ancestors 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"
+  <If "%{REQUEST_URI} =~ m#^/wp-admin/#">
+    Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; frame-src 'self' blob:; frame-ancestors 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"
+  </If>
+  # Bez informacji o PHP
+  Header unset X-Powered-By
+  Header always unset X-Powered-By
+</IfModule>
+# --- koniec MP3 ---

@@ -1,0 +1,15 @@
+# curl -skI https://localhost/  (PRZED – po L7, bez mod_headers) 2026-12-19 10:16
+HTTP/1.1 200 OK
+Date: Sat, 19 Dec 2026 09:16:04 GMT
+Server: Apache/2.4.58 (Ubuntu)
+Link: <https://localhost/wp-json/>; rel="https://api.w.org/"
+Link: <https://localhost/wp-json/wp/v2/pages/12>; rel="alternate"; title="JSON"; type="application/json"
+Link: <https://localhost/>; rel=shortlink
+Content-Type: text/html; charset=UTF-8
+
+# curl -sI http://localhost/ (HTTP)
+HTTP/1.1 301 Moved Permanently
+Date: Sat, 19 Dec 2026 09:16:04 GMT
+Server: Apache/2.4.58 (Ubuntu)
+Location: https://localhost/
+Content-Type: text/html; charset=iso-8859-1

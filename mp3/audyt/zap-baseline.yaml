@@ -1,0 +1,27 @@
+# OWASP ZAP – odpowiednik zap-baseline.py (spider + skan PASYWNY, bez ataków) dla WŁASNEGO sklepu.
+# Uruchomienie: zap.sh -cmd -autorun audyt/zap-baseline.yaml   (albo w Dockerze: zap-baseline.py -t ADRES)
+env:
+  contexts:
+    - name: sklep
+      urls: ["https://localhost/"]
+      includePaths: ["https://localhost/.*"]
+      excludePaths: ["https://localhost/wp-login.php.*", "https://localhost/.*add-to-cart.*", "https://localhost/.*wp-admin.*"]
+  parameters:
+    failOnError: true
+    progressToStdout: true
+jobs:
+  - type: spider
+    parameters: {context: sklep, maxDuration: 3, maxChildren: 30}
+  - type: passiveScan-wait
+    parameters: {maxDuration: 5}
+  - type: report
+    parameters:
+      template: traditional-html
+      reportDir: __OUT__
+      reportFile: zap-raport
+      reportTitle: "ZAP baseline – sklep Ruch i Zdrowie"
+  - type: report
+    parameters:
+      template: traditional-md
+      reportDir: __OUT__
+      reportFile: zap-raport

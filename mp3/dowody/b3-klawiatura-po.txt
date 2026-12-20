@@ -1,0 +1,6 @@
+ 2. <div> "Add coupons" fokus widoczny: TAK (solid 3px rgb(26, 26, 26))
+ 6. <input checkbox> "Create an account with Ruch i Zdrowie" fokus widoczny: TAK (solid 3px rgb(26, 26, 26))
+11. <span> "+ Add apartment, suite, etc." fokus widoczny: TAK (solid 3px rgb(26, 26, 26))
+15. <input checkbox> "Use same address for billing" fokus widoczny: TAK (solid 3px rgb(26, 26, 26))
+16. <input radio> "Kurier 15,99 zł" fokus widoczny: TAK (solid 3px rgb(26, 26, 26))
+17. <input radio> "Przelew tradycyjny" fokus widoczny: TAK (solid 3px rgb(26, 26, 26))

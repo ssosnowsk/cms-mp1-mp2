@@ -1,0 +1,23 @@
+# curl -skI https://localhost/  (PO – CSP egzekwowana) 2026-12-19 10:36
+HTTP/1.1 200 OK
+Date: Sat, 19 Dec 2026 09:36:12 GMT
+Server: Apache
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+X-Content-Type-Options: nosniff
+Referrer-Policy: strict-origin-when-cross-origin
+X-Frame-Options: SAMEORIGIN
+Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+Cross-Origin-Opener-Policy: same-origin
+Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; frame-src 'self'; frame-ancestors 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests
+Link: <https://localhost/wp-json/>; rel="https://api.w.org/"
+Link: <https://localhost/wp-json/wp/v2/pages/12>; rel="alternate"; title="JSON"; type="application/json"
+Link: <https://localhost/>; rel=shortlink
+Content-Type: text/html; charset=UTF-8
+
+# curl -skI https://localhost/wp-admin/ (polityka panelu)
+Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; frame-src 'self' blob:; frame-ancestors 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests
+# curl -sI http://localhost/ (HTTP -> HTTPS)
+HTTP/1.1 301 Moved Permanently
+Date: Sat, 19 Dec 2026 09:36:13 GMT
+Server: Apache
+Strict-Transport-Security: max-age=31536000; includeSubDomains

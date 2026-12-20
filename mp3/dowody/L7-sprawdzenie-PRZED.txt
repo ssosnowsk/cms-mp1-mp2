@@ -1,0 +1,84 @@
+# Sprawdzenie: https://localhost  (2026-12-19 10:06)
+
+## 1. Dostęp do plików wrażliwych (oczekiwane po hardeningu: 403/404)
+/wp-config.php               HTTP 200
+/xmlrpc.php                  HTTP 405
+/readme.html                 HTTP 200
+/license.txt                 HTTP 200
+/wp-content/debug.log        HTTP 404
+/wp-content/uploads/         HTTP 200
+/wp-includes/                HTTP 200
+/.htaccess                   HTTP 403
+/wp-config.php.bak           HTTP 404
+POST /xmlrpc.php             HTTP 200
+
+## 2. Wykonanie PHP w uploads (plik testowy wypisuje 'PHP-DZIALA')
+GET /wp-content/uploads/test-lab.php -> HTTP 200, treść: "PHP-DZIALA"
+
+## 3. Ujawnianie wersji i użytkowników
+meta generator na stronie głównej: <meta name="generator" content="WordPress 7.2" /> <meta name="generator" content="WooCommerce 11.4.1" /> 
+generator w RSS: <generator>https://wordpress.org/?v=7.2
+ver= w adresach skryptów (przykład): wp-includes/blocks/navigation/style.min.css?ver=7.2
+REST /wp-json/wp/v2/users (bez logowania): HTTP 200, loginy: "slug":"rz-admin" 
+?author=1 przekierowuje na: https://localhost/author/rz-admin/
+oEmbed ujawnia autora: "author_name":"Ruch i Zdrowie"
+
+## 4. Komunikat błędu logowania
+login=rz-admin -> Error: The password you entered for the username rz-admin is incorrect. Lost your password?
+login=nie-ma-takiego -> Error: The username nie-ma-takiego is not registered on this site. If you are unsure of your username, try your email address instead.
+
+## 5. Konfiguracja (wp-config.php, WP-CLI)
+DISALLOW_FILE_EDIT     (brak)
+DISALLOW_FILE_MODS     (brak)
+WP_AUTO_UPDATE_CORE    (brak)
+FORCE_SSL_ADMIN        (brak)
+WP_DEBUG               
+WP_DEBUG_DISPLAY       (brak)
+prefiks tabel: wp_
+plugin-editor.php (admin): HTTP edytor DOSTĘPNY
+
+## 6. Uprawnienia plików
+644 www-data:www-data /var/www/sklep/wp-config.php
+644 www-data:www-data /var/www/sklep/.htaccess
+755 www-data:www-data /var/www/sklep/wp-content/uploads
+katalogi inne niż 755: 0
+pliki inne niż 644 (bez wp-config.php): 0
+
+## 7. Komponenty i automatyczne aktualizacje
+WordPress 7.2
+name	status	version	auto_update
+contact-form-7	active	6.2.6	off
+hello	inactive	1.7.2	off
+two-factor	inactive	0.17.0	off
+woocommerce	active	11.4.1	off
+mf-sklep	must-use	1.0.0	off
+name	status	version	auto_update
+ipsum	inactive	1.0	off
+mojafirma	active	1.2.0	off
+twentyeleven	inactive	5.3	off
+twentyfifteen	inactive	4.4	off
+twentyfourteen	inactive	4.7	off
+twentynineteen	inactive	3.5	off
+twentyseventeen	inactive	4.3	off
+twentysixteen	inactive	4.0	off
+twentyten	inactive	4.8	off
+twentythirteen	inactive	4.8	off
+twentytwelve	inactive	5.0	off
+twentytwenty	inactive	3.4	off
+twentytwentyfive	inactive	1.6	off
+twentytwentyfour	inactive	1.7	off
+twentytwentyone	inactive	3.0	off
+twentytwentythree	inactive	1.8	off
+twentytwentytwo	inactive	2.3	off
+Użytkownicy i role:
+user_login	roles
+klient-a	customer
+klient-b	customer
+rz-admin	administrator
+
+## 8. Nagłówki HTTP strony głównej
+HTTP/1.1 200 OK
+Server: Apache/2.4.58 (Ubuntu)
+Link: <https://localhost/wp-json/>; rel="https://api.w.org/"
+Link: <https://localhost/wp-json/wp/v2/pages/12>; rel="alternate"; title="JSON"; type="application/json"
+Link: <https://localhost/>; rel=shortlink

@@ -1,0 +1,78 @@
+# Sprawdzenie: https://localhost  (2026-12-19 10:36)
+
+## 1. Dostęp do plików wrażliwych (oczekiwane po hardeningu: 403/404)
+/wp-config.php               HTTP 403
+/xmlrpc.php                  HTTP 403
+/readme.html                 HTTP 403
+/license.txt                 HTTP 403
+/wp-content/debug.log        HTTP 403
+/wp-content/uploads/         HTTP 403
+/wp-includes/                HTTP 403
+/.htaccess                   HTTP 403
+/wp-config.php.bak           HTTP 403
+POST /xmlrpc.php             HTTP 403
+
+## 2. Wykonanie PHP w uploads (plik testowy wypisuje 'PHP-DZIALA')
+GET /wp-content/uploads/test-lab.php -> HTTP 403, treść: "<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML"
+
+## 3. Ujawnianie wersji i użytkowników
+meta generator na stronie głównej: 
+generator w RSS: 
+ver= w adresach skryptów (przykład): wp-includes/blocks/navigation/style.min.css?ver=7.2
+REST /wp-json/wp/v2/users (bez logowania): HTTP 404, loginy: 
+?author=1 przekierowuje na: https://localhost/
+oEmbed ujawnia autora: "author_name":"Ruch i Zdrowie"
+
+## 4. Komunikat błędu logowania
+login=rz-admin -> Nieprawidłowe dane logowania.
+login=nie-ma-takiego -> Nieprawidłowe dane logowania.
+
+## 5. Konfiguracja (wp-config.php, WP-CLI)
+DISALLOW_FILE_EDIT     1
+DISALLOW_FILE_MODS     (brak)
+WP_AUTO_UPDATE_CORE    minor
+FORCE_SSL_ADMIN        1
+WP_DEBUG               
+WP_DEBUG_DISPLAY       
+prefiks tabel: wp_
+plugin-editor.php (admin): HTTP edytor WYŁĄCZONY
+
+## 6. Uprawnienia plików
+640 www-data:www-data /var/www/sklep/wp-config.php
+644 www-data:www-data /var/www/sklep/.htaccess
+755 www-data:www-data /var/www/sklep/wp-content/uploads
+katalogi inne niż 755: 0
+pliki inne niż 644 (bez wp-config.php): 0
+
+## 7. Komponenty i automatyczne aktualizacje
+WordPress 7.2
+name	status	version	auto_update
+contact-form-7	active	6.2.6	on
+two-factor	active	0.17.0	on
+woocommerce	active	11.4.1	on
+mf-hardening	must-use	1.2.0	off
+mf-sklep	must-use	1.0.0	off
+name	status	version	auto_update
+mojafirma	active	1.2.0	off
+twentytwentyfive	inactive	1.6	on
+Użytkownicy i role:
+user_login	roles
+kierownik-sklepu	shop_manager
+klient-a	customer
+klient-b	customer
+redaktor	editor
+rz-admin	administrator
+zaproxy	customer
+
+## 8. Nagłówki HTTP strony głównej
+HTTP/1.1 200 OK
+Server: Apache
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+X-Content-Type-Options: nosniff
+Referrer-Policy: strict-origin-when-cross-origin
+X-Frame-Options: SAMEORIGIN
+Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; frame-src 'self'; frame-ancestors 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests
+Link: <https://localhost/wp-json/>; rel="https://api.w.org/"
+Link: <https://localhost/wp-json/wp/v2/pages/12>; rel="alternate"; title="JSON"; type="application/json"
+Link: <https://localhost/>; rel=shortlink

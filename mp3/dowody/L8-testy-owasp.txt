@@ -1,0 +1,39 @@
+# Testy OWASP Top 10 (2025) – https://localhost – 2026-12-19 10:36
+
+## A01 Broken Access Control (L8 B1) – klient B próbuje dostać się do danych klienta A
+Klient A: /moje-konto/view-order/64/ -> HTTP 200, Order #64
+Klient B: /moje-konto/view-order/64/ -> Invalid order. 
+Klient B: potwierdzenie zamówienia A z kluczem (order-received/64/?key=...) -> e-mail klienta A w treści: 0 razy, adres "ul. Testowa": 0 razy
+Gość: order-received/64/ BEZ klucza -> 0 wystąpień e-maila klienta A
+Klient B: /wp-admin/ -> HTTP 302, przekierowanie: https://localhost/moje-konto/
+Klient B: /wp-admin/edit.php?post_type=shop_order -> HTTP 403
+Bez klucza: /wp-json/wc/v3/orders -> HTTP 401 "code":"woocommerce_rest_cannot_view"
+Bez klucza: /wp-json/wc/v3/customers -> HTTP 401
+Bez logowania: /wp-json/wp/v2/users -> HTTP 404
+Klient B (zalogowany, nonce REST z jego sesji): /wp-json/wp/v2/users?context=edit -> HTTP 404
+Macierz uprawnień (wybrane capabilities):
+rola \ uprawnienie manage_options     install_plugins    edit_users         manage_woocommerce edit_shop_orders   edit_products      edit_others_posts  publish_posts      read              
+rz-admin (administrator) TAK                TAK                TAK                TAK                TAK                TAK                TAK                TAK                TAK               
+kierownik-sklepu (shop_manager) -                  -                  TAK                TAK                TAK                TAK                TAK                TAK                TAK               
+redaktor (editor)  -                  -                  -                  -                  -                  -                  TAK                TAK                TAK               
+klient-a (customer) -                  -                  -                  -                  -                  -                  -                  -                  TAK               
+
+## A05 Injection – XSS i SQL injection
+Wyszukiwarka ?s=<script>alert(1)</script> -> surowy <script> w odpowiedzi: 0, zakodowany &lt;script&gt;: 4
+Wyszukiwarka produktów ?s=...&post_type=product -> surowy <script>: 0
+SQLi ?s=' OR 1=1-- -> HTTP 200, błąd bazy w treści: 0
+SQLi orderby=price' (sklep) -> HTTP 200, błąd bazy: 0
+Recenzja klienta A z <script> i onerror: zapisana treść = "Test XSS  koniec" (status: czeka na moderację)
+
+## A02 Security Misconfiguration – szybki przegląd
+WP_DEBUG=, WP_DEBUG_DISPLAY=, listowanie /wp-content/uploads/: HTTP 403, domyślne konto "admin": brak
+Recenzje wymagają moderacji (comment_moderation): 0, rejestracja kont na /moje-konto/: yes
+
+## A03 Software Supply Chain / podatne komponenty
+WordPress version: 7.2
+name,version,update,auto_update
+contact-form-7,6.2.6,none,on
+two-factor,0.17.0,none,on
+woocommerce,11.4.1,none,on
+mf-hardening,1.2.0,,off
+mf-sklep,1.0.0,,off

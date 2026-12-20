@@ -1,0 +1,68 @@
+# Środowisko MP3 (L6 ścieżka Codespaces, L7, L8): WordPress + WooCommerce + MariaDB + WP-CLI.
+# 1) docker compose up -d                                    -> http://localhost:8080 (Codespaces: port 8080, zostaw Private!)
+# 2) docker compose run --rm wpcli wp core install --url="$URL" --title="Ruch i Zdrowie" \
+#      --admin_user=rz-admin --admin_password="$(openssl rand -base64 18)" --admin_email=admin@ruchizdrowie.example --skip-email
+#    (URL = http://localhost:8080 albo adres Codespaces https://<nazwa>-8080.app.github.dev)
+# 3) docker compose run --rm --user 0 wpcli sh -c "apk add -q bash && bash /mp3/tools/zainstaluj-sklep.sh && chown -R 33:33 /var/www/html"
+#    (sklep, L6; obraz wordpress:cli to Alpine – bash trzeba doinstalować)
+# 4) docker compose run --rm --user 0 -e WEB_OWNER=33:33 wpcli sh -c "apk add -q bash openssl && bash /mp3/hardening/zastosuj-hardening.sh"
+#    (hardening, L7; w Codespaces HTTPS daje proxy. Lokalnie bez TLS dodaj -e HTTPS=nie, żeby nie przekierowywać na https)
+#    docker compose exec wordpress a2enmod headers && docker compose restart wordpress   (nagłówki, L8)
+# Hasła poniżej są wyłącznie laboratoryjne – zmień je przed użyciem poza laboratorium.
+services:
+  db:
+    image: mariadb:11
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: sklep
+      MARIADB_USER: sklep
+      MARIADB_PASSWORD: Lab-Sklep-db-2026        # TODO: zmień
+      MARIADB_ROOT_PASSWORD: Lab-Root-db-2026    # TODO: zmień
+    volumes:
+      - db_data:/var/lib/mysql
+
+  wordpress:
+    image: wordpress:php8.3-apache
+    restart: unless-stopped
+    depends_on: [db]
+    ports:
+      - "8080:80"
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_NAME: sklep
+      WORDPRESS_DB_USER: sklep
+      WORDPRESS_DB_PASSWORD: Lab-Sklep-db-2026
+      # L7 G3 – utwardzenie wp-config.php (to samo, co hardening/wp-config-fragment.php)
+      WORDPRESS_CONFIG_EXTRA: |
+        if ( ! empty( $$_SERVER['HTTP_X_FORWARDED_HOST'] ) ) {      // Codespaces: strona za proxy z HTTPS
+          $$_SERVER['HTTP_HOST'] = $$_SERVER['HTTP_X_FORWARDED_HOST'];
+          $$_SERVER['HTTPS'] = 'on';
+        }
+        define( 'DISALLOW_FILE_EDIT', true );
+        define( 'WP_AUTO_UPDATE_CORE', 'minor' );
+        define( 'FORCE_SSL_ADMIN', ! empty( $$_SERVER['HTTPS'] ) );  // lokalnie po HTTP nie blokuje kokpitu
+        define( 'WP_DEBUG_DISPLAY', false );
+    volumes:
+      - wp_data:/var/www/html
+      # L8: ServerTokens Prod / ServerSignature Off (bez wersji Apache w nagłówku Server)
+      - ./hardening/apache-zz-mf-security.conf:/etc/apache2/conf-enabled/zz-mf-security.conf:ro
+
+  wpcli:
+    image: wordpress:cli-php8.3
+    profiles: ["narzedzia"]          # nie startuje z "up", uruchamiany przez "docker compose run"
+    depends_on: [db]
+    user: "33:33"                    # www-data, jak serwer WWW
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_NAME: sklep
+      WORDPRESS_DB_USER: sklep
+      WORDPRESS_DB_PASSWORD: Lab-Sklep-db-2026
+      WP_PATH: /var/www/html
+      HOME: /tmp
+    volumes:
+      - wp_data:/var/www/html
+      - ./:/mp3:ro                    # skrypty i pliki projektu MP3
+
+volumes:
+  db_data:
+  wp_data:

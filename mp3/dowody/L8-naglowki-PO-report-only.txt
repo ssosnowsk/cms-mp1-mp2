@@ -1,0 +1,21 @@
+# curl -skI https://localhost/  (PO – mod_headers, ServerTokens Prod, CSP Report-Only) 2026-12-19 10:16
+HTTP/1.1 200 OK
+Date: Sat, 19 Dec 2026 09:16:22 GMT
+Server: Apache
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+X-Content-Type-Options: nosniff
+Referrer-Policy: strict-origin-when-cross-origin
+X-Frame-Options: SAMEORIGIN
+Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+Cross-Origin-Opener-Policy: same-origin
+Content-Security-Policy-Report-Only: default-src 'self'; img-src 'self' data: https:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; frame-ancestors 'self'
+Link: <https://localhost/wp-json/>; rel="https://api.w.org/"
+Link: <https://localhost/wp-json/wp/v2/pages/12>; rel="alternate"; title="JSON"; type="application/json"
+Link: <https://localhost/>; rel=shortlink
+Content-Type: text/html; charset=UTF-8
+
+# curl -sI http://localhost/ (HTTP -> przekierowanie na HTTPS)
+HTTP/1.1 301 Moved Permanently
+Date: Sat, 19 Dec 2026 09:16:23 GMT
+Server: Apache
+Strict-Transport-Security: max-age=31536000; includeSubDomains

@@ -1,0 +1,6 @@
+# Lighthouse 13 (Chrome headless) – dostępność i dobre praktyki, 2026-12-19
+/                                         dostępność 100, dobre praktyki 100
+/sklep/                                   dostępność 100, dobre praktyki 100
+/produkt/stabilizator-stawu-kolanowego/   PRZED: dostępność 97 (color-contrast: nieaktywny przycisk "Dodaj do koszyka" 2,39:1), dobre praktyki 100
+                                          PO poprawce CSS w theme.json: dostępność 100, dobre praktyki 100
+/zamowienie/                              dostępność 100, dobre praktyki 100 (uwaga: brak map źródeł JS WooCommerce – informacyjne)

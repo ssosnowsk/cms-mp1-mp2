@@ -1,0 +1,2 @@
+Odwiedzone strony: / , /sklep/, produkt, /kontakt/, /koszyk/, /zamowienie/ (gość i klient), /moje-konto/
+Naruszenia CSP: 0
