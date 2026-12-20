@@ -30,7 +30,7 @@ Usuwamy, a nie tylko wyłączamy: kod wyłączonej wtyczki nadal leży na serwer
 
 - Login administratora to nie „admin”, a hasła są losowe (`openssl rand`). Konto „admin” nie istnieje (sprawdzone w L8).
 - **2FA:** wtyczka Two-Factor, metoda „Authenticator App” (TOTP). Logowanie ma drugi krok z kodem (`po-01-logowanie-krok-2-kod-totp.jpg`, `po-06-profil-2fa-totp.jpg`).
-- **Limit logowań:** 5 nieudanych prób w 15 minut z jednego IP blokuje logowanie na 20 minut, także przy poprawnym haśle. Dotyczy to `wp-login.php`, logowania WooCommerce i XML-RPC. Test: `dowody/L7-test-limitu-logowan.txt` (5. próba zablokowana, wpis w logu serwera). Środowisko testowe nie miało dostępu do wordpress.org, więc limit jest w mu-pluginie `mf-hardening`. Skrypt najpierw próbuje zainstalować wtyczkę **Limit Login Attempts Reloaded**; gdy się uda (Codespaces/Playground), mu-plugin wyłącza swój limit.
+- **Limit logowań:** 5 nieudanych prób w 15 minut z jednego IP blokuje logowanie na 20 minut, także przy poprawnym haśle. Dotyczy to `wp-login.php`, logowania WooCommerce i XML-RPC. Test: `dowody/L7-test-limitu-logowan.txt` (5. próba zablokowana, wpis w logu serwera). Limit jest w mu-pluginie `mf-hardening`, więc działa bez osobnej wtyczki. Skrypt instaluje też wtyczkę **Limit Login Attempts Reloaded** z wordpress.org, a gdy ta jest aktywna, mu-plugin wyłącza swój limit.
 - Pełna macierz uprawnień (`user_can`) jest w `dowody/L8-testy-owasp.txt`.
 
 ## G3 – wp-config.php
@@ -41,7 +41,7 @@ Usuwamy, a nie tylko wyłączamy: kod wyłączonej wtyczki nadal leży na serwer
 | `WP_AUTO_UPDATE_CORE` | minor | `wp config get` |
 | `FORCE_SSL_ADMIN` | true | kokpit i logowanie tylko po HTTPS |
 | `WP_DEBUG`, `WP_DEBUG_DISPLAY`, `WP_DEBUG_LOG` | false | brak komunikatów błędów i pliku `debug.log` |
-| 8 kluczy i soli | nowe, losowe (`random_bytes`) | po zmianie wszystkie sesje wylogowane |
+| 8 kluczy i soli | nowe, losowe (`random_bytes`) | zalogowana sesja po zmianie przekierowana do logowania (`dowody/L7-test-wylogowania-po-zmianie-soli.txt`) |
 | `DISALLOW_FILE_MODS` | **nie** włączone | aktualizacje robimy z kokpitu i automatycznie, a nie przez CI/SSH |
 | `$table_prefix` | `wp_` (bez zmiany) | zmiana to tylko utrudnienie (obscurity) i wymaga migracji bazy |
 
@@ -51,7 +51,7 @@ Fragment: `hardening/wp-config-fragment.php`. W Dockerze te same ustawienia są 
 
 | Reguła | Sprawdzenie (przed → po) |
 |---|---|
-| `<Files wp-config.php> Require all denied` | `/wp-config.php` 200 → **403** |
+| `<Files wp-config.php> Require all denied` | `/wp-config.php` 200 → **403** (`po-08`) |
 | blokada `xmlrpc.php` | GET 405 / POST 200 → **403** |
 | `Options -Indexes` | `/wp-content/uploads/` i `/wp-includes/` listowanie (200) → **403** (`przed-02` / `po-07`) |
 | blokada `readme.html`, `license.txt`, kopii (`.bak`, `.sql`, `.log`…) | 200 → **403** |

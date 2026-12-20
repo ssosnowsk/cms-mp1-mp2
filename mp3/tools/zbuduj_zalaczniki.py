@@ -17,7 +17,7 @@ parts = [
     ("A4b. Nagłówki HTTP PO (CSP egzekwowana)", rd("dowody/L8-naglowki-PO-koncowe.txt")),
     ("A4c. Naruszenia CSP: Report-Only → egzekwowanie", rd("dowody/L8-B2-naruszenia-csp-report-only.txt") + "\n\n" + rd("dowody/L8-B2-naruszenia-csp-egzekwowanie.txt") + "\n" + rd("dowody/L8-B2-naruszenia-csp-panel.txt")),
     ("A5. Testy OWASP Top 10 i macierz ról", rd("dowody/L8-testy-owasp.txt")),
-    ("A6. Limit logowań, kopia 3-2-1 i test odtworzenia", rd("dowody/L7-test-limitu-logowan.txt") + "\n\n" + rd("dowody/L7-B1-kopia-i-odtworzenie.txt")),
+    ("A6. Limit logowań, wylogowanie po zmianie soli, kopia 3-2-1 i test odtworzenia", rd("dowody/L7-test-limitu-logowan.txt") + "\n\n" + rd("dowody/L7-test-wylogowania-po-zmianie-soli.txt") + "\n\n" + rd("dowody/L7-B1-kopia-i-odtworzenie.txt")),
     ("A7. Lighthouse i test klawiatury (L6 B3)", rd("dowody/L8-lighthouse.txt") + "\n\n" + rd("dowody/b3-klawiatura-po.txt")),
 ]
 body = "".join(f"<h2>{t}</h2><pre>{c}</pre>" for t, c in parts)

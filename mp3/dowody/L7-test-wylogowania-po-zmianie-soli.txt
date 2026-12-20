@@ -1,0 +1,4 @@
+# L7 G3 – test wylogowania po zmianie kluczy i soli (2026-12-20 09:00)
+1) konto redaktor zalogowane: GET /wp-admin/ -> HTTP 200
+2) wygenerowano nowe 8 kluczy i soli w wp-config.php
+3) to samo ciasteczko sesji (po odświeżeniu pamięci podręcznej PHP, ok. 3 s): GET /wp-admin/ -> HTTP 302 -> https://localhost/wp-login.php?redirect_to=https%3A%2F%2Flocalhost%2Fwp-admin%2F&reauth=1  (wylogowano)

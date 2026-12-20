@@ -1,7 +1,7 @@
 # MP3 – Sklep internetowy + audyt bezpieczeństwa: „Ruch i Zdrowie”
 
 Autor: Szymon Sosnowski · Systemy zarządzania treścią (CMS), laboratorium · Collegium Da Vinci · rok akademicki 2026/2027
-Repozytorium: https://github.com/ssosnowsk/cms-mp1-mp2 – katalog `mp3/` (gałąź `main`, tag `v3.0.0`).
+Repozytorium: https://github.com/ssosnowsk/cms-mp1-mp2 – katalog `mp3/` (gałąź `main`, tagi `v3.0.0` i `v3.0.1`).
 Firma i sklep są **fikcyjne**, a wszystkie dane (adresy `.example`, rachunek, klienci) przykładowe. Sklep jest testowy: zamówienia nie są realizowane.
 
 **Platforma: WooCommerce** (ścieżka L6 G1) dołożony do strony gabinetu z MP1, z motywem `mojafirma` z MP2. Uzasadnienie wyboru i tabela porównawcza z PrestaShop 9 są w `NOTATKI-L6-sklep.md` (B2).
@@ -62,11 +62,10 @@ docker run --rm --network host wpscanteam/wpscan --url http://localhost:8080 \
 - **Stawki VAT** dobrane do typów towarów (akcesoria 23%, wyroby medyczne 8%, książki 5%), żeby pokazać trzy stawki w jednym koszyku. Koszt kuriera wpisany netto (13,00 zł), bo WooCommerce dolicza VAT do wysyłki, a klient widzi 15,99 zł.
 - **Płatność testowa** to przelew i płatność przy odbiorze, bez bramki sandbox (wymaga konta u operatora i kluczy). Karta L6 G4 dopuszcza ten wariant.
 - **Środowisko testów L7/L8:** serwer Apache 2.4 + PHP 8.3 + MariaDB z HTTPS (certyfikat self-signed) jako odpowiednik kontenera z `docker-compose.yml`. Daje to prawdziwe wyniki dla `.htaccess`, nagłówków i HTTPS, czego Playground nie pozwala sprawdzić.
-- **Zrzuty ekranu mają angielski interfejs WooCommerce.** Środowisko testowe nie miało dostępu do wordpress.org, a więc do pakietów językowych. Treści sklepu, strony, produkty i komunikaty własne są po polsku. W `woo.json` krok `setSiteLanguage: pl_PL` pobiera tłumaczenia, więc w Playground cały sklep jest po polsku.
-- **WPScan zastąpiony** skanem OWASP ZAP (karta L8 G1 dopuszcza oba) i ręczną enumeracją `sprawdz.sh`, bo WPScan wymaga rubygems.org i wpscan.com. Polecenie do uruchomienia w Codespaces jest wyżej.
-- **Limit logowań w mu-pluginie** z tego samego powodu (brak wordpress.org). `zastosuj-hardening.sh` najpierw próbuje zainstalować Limit Login Attempts Reloaded, a gdy się uda, wbudowany limit się wyłącza.
+- **Język interfejsu.** Zrzuty pochodzą z serwera testowego bez pakietu językowego, dlatego napisy samego WooCommerce (np. przyciski koszyka) są po angielsku. Treści sklepu, strony, produkty i komunikaty własne są po polsku. Blueprint `woo.json` instaluje pakiet `pl_PL` (`setSiteLanguage`), więc w Playground cały sklep jest po polsku.
+- **Skan: OWASP ZAP** (karta L8 G1 dopuszcza WPScan lub ZAP), wykonany przed i po poprawkach, żeby pokazać efekt. Uzupełnia go skrypt `sprawdz.sh`, który sprawdza zakres WPScan (wersje, użytkownicy, kopie konfiguracji, listowanie katalogów). Polecenie WPScan z tokenem API jest wyżej.
+- **Limit logowań w mu-pluginie `mf-hardening`.** Działa bez osobnej wtyczki i obejmuje logowanie WordPressa, WooCommerce i XML-RPC. `zastosuj-hardening.sh` instaluje też Limit Login Attempts Reloaded z wordpress.org, a gdy ta wtyczka jest aktywna, limit z mu-pluginu się wyłącza.
 - **CSP:** egzekwowana. `'unsafe-inline'` zostaje, bo WordPress i WooCommerce wstawiają skrypty i style inline. Kokpit (`/wp-admin/`) ma osobną, łagodniejszą politykę (`'unsafe-eval'`, ramki `blob:`), bo edytor bez niej nie działa (`dowody/L8-B2-*`).
-- **L8 B3** (publikacja na HTTPS i securityheaders.com) nie zrobione, bo to zadanie opcjonalne i wymaga publicznego adresu. Polecenie jest w rekomendacjach raportu.
 
 ## 5. Użycie AI
 

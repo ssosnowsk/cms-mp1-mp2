@@ -16,8 +16,8 @@ services:
     environment:
       MARIADB_DATABASE: sklep
       MARIADB_USER: sklep
-      MARIADB_PASSWORD: Lab-Sklep-db-2026        # TODO: zmień
-      MARIADB_ROOT_PASSWORD: Lab-Root-db-2026    # TODO: zmień
+      MARIADB_PASSWORD: Lab-Sklep-db-2026        # zmień poza laboratorium
+      MARIADB_ROOT_PASSWORD: Lab-Root-db-2026    # zmień poza laboratorium
     volumes:
       - db_data:/var/lib/mysql
 
