@@ -1,0 +1,16 @@
+MP3 - Sklep internetowy + audyt bezpieczeństwa (CMS, laboratorium, Collegium Da Vinci)
+Autor: Szymon Sosnowski
+
+Repozytorium GitHub (katalog mp3/, tagi v3.0.0 i v3.0.1):
+https://github.com/ssosnowsk/cms-mp1-mp2/tree/main/mp3
+
+Sklep w WordPress Playground (otwiera się z blueprintu woo.json, ok. 1 minuta):
+https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/ssosnowsk/cms-mp1-mp2/main/mp3/woo.json
+
+Zawartość tej paczki (repozytorium zawiera to samo):
+- audyt/RAPORT-AUDYTU.pdf        - raport z audytu (4 strony) + ZALACZNIKI-AUDYTU.pdf
+- NOTATKI-L6-sklep.md            - konfiguracja sklepu, tabela WooCommerce vs PrestaShop 9
+- LISTA-KONTROLNA-HARDENINGU.md  - hardening, komponenty, role, kopie 3-2-1
+- screenshots/                   - ścieżka zakupu, hardening, audyt
+- woo.json, docker-compose.yml   - uruchomienie sklepu (Playground / Docker)
+- README.md                      - opis projektu, decyzje, użycie AI
